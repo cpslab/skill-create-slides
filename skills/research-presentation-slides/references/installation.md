@@ -95,7 +95,7 @@ Set-Location "$HOME/.agents/skills/research-presentation-slides"
 
 ZIPで取得する場合はGitHubの **Code → Download ZIP** から展開し、中の `skills/research-presentation-slides/` をフォルダごと `.agents/skills/` へコピーします。コピー先の `research-presentation-slides/` 直下に `SKILL.md`、`assets/`、依存定義、lockファイルが並びます。
 
-版1.8.0には [yomiyasu の推敲手順](vendor/yomiyasu/revision.md) と [unslop を使った研究図の作り方](figure-design-unslop.md) が同梱されています。新しく設定するPCでも、この2つのガイドはスキル本体と一緒に使えます。yomiyasu 公式版のPython検査ツールも使いたい場合は、別途[公式版の導入手順](https://github.com/nanaism/yomiyasu#readme)に従ってください。
+企画・批評・発表メモの手順と、[yomiyasu の推敲手順](vendor/yomiyasu/revision.md)・[unslop を使った研究図の作り方](figure-design-unslop.md) は同梱されています。[参照元のスキル](#研究発表向けの手順と参照元)を追加する必要はありません。yomiyasu 公式版のPython検査ツールも使いたい場合は、別途[公式版の導入手順](https://github.com/nanaism/yomiyasu#readme)に従ってください。
 
 ### 3. 利用するエージェントへ登録する
 
@@ -231,4 +231,18 @@ uv run --frozen python scripts/check_layout.py "$SLIDE_TRIAL_DIR/output/plan-v1.
 - **ZIP** で取得した場合は、旧版をスキルの探索外に移し、新しいZIPから手順2と同じフォルダをコピーします。
 
 更新後はスキルフォルダで `npm ci` と `uv sync --frozen --python 3.12` を実行し、新しいセッションで読込み元と版を確認してください。
+
+## 研究発表向けの手順と参照元
+
+1.9.0では次の資料を参考に、研究の根拠と発表先に合わせた判断手順を日本語で書き起こしました。リンクは参照版です。これら5件の原文、配布素材、コードは同梱していません。実行時にリンク先を読んだり、研究資料を送ったりする必要はありません。
+
+| 参照した資料 | このスキルで使う箇所 |
+|---|---|
+| Matthew Blode の [narrative](https://github.com/mblode/agent-skills/blob/340e829872be0f85363f0e863ba966bcd5be287f/skills/narrative/SKILL.md) と [発表の例](https://github.com/mblode/agent-skills/blob/340e829872be0f85363f0e863ba966bcd5be287f/skills/narrative/references/slides-and-talks.md) | [企画書](planning.md#聴衆の立場から話の運びを比べる)で予想と根拠を分け、異なる話の運びを比較する |
+| wdempsey の [academic-deck-architecture](https://github.com/wdempsey/powerpoint-skills/blob/c00e62c79237b7445f7a2dee820025e8fcaaec76/slides/academic-deck-architecture/SKILL.md) | [本編と補足](planning.md#本編に残す根拠と時間配分)を分け、持ち時間が減っても残す内容を考える |
+| shyan23 の [slide-design-mastery](https://github.com/shyan23/Presentation-Skill/blob/02cc2b918a466a3dbeebd78f7dee743d7b750992/skill/slide-design-mastery/SKILL.md)、[点検の観点](https://github.com/shyan23/Presentation-Skill/blob/02cc2b918a466a3dbeebd78f7dee743d7b750992/skill/slide-design-mastery/references/anti-slop-audit.md)、[批評のみの手順](https://github.com/shyan23/Presentation-Skill/blob/02cc2b918a466a3dbeebd78f7dee743d7b750992/skill/slide-design-mastery/workflows/audit-only.md) | [研究発表の批評](slide-critique.md)で誤解を招く強調と必要な反復を区別する |
+| Refound AI の [public-speaking](https://github.com/RefoundAI/lenny-skills/blob/13598cc54e09399bc1bc1398b0fca284110efb2f/skills/public-speaking/SKILL.md) | [発表メモ](production.md#図を見せながら話す手がかり)で図を見る時間と口頭の補足を組み合わせる |
+| oli-deacon の [voice-dna](https://github.com/oli-deacon/codex-skills/blob/45cdaac3c91752dedfd2cbc57937be9701f37e6b/skills/voice-dna/SKILL.md) と [文体の観点](https://github.com/oli-deacon/codex-skills/blob/45cdaac3c91752dedfd2cbc57937be9701f37e6b/skills/voice-dna/references/voice-profile-template.md) | [文体の確認](writing-style.md#画面の文章と口頭の説明を比べる)で本人の書き言葉と話し言葉を分ける |
+
+narrative の配布元は [MIT](https://github.com/mblode/agent-skills/blob/340e829872be0f85363f0e863ba966bcd5be287f/LICENSE.md) を明記しています。public-speaking の配布元は、[READMEのライセンス欄](https://github.com/RefoundAI/lenny-skills/blob/13598cc54e09399bc1bc1398b0fca284110efb2f/README.md#license)で、構成・整理に対する [MIT](https://github.com/RefoundAI/lenny-skills/blob/13598cc54e09399bc1bc1398b0fca284110efb2f/LICENSE) と、Lenny Rachitsky 氏および出演者のコンテンツを区別しています。他の3件は参照版で再配布条件を確認できなかったため、参照先と着眼点のみを記しています。
 

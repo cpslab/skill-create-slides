@@ -1,3 +1,3 @@
 interface:
   display_name: "研究発表スライド制作"
-  short_description: "研究に合う構成と配置を選び、レビューと再生成・検査を通して編集可能なPPTXを制作"
+  short_description: "研究発表の構成を練り、編集可能なPPTXを制作。既存資料の批評にも対応"
