@@ -44,12 +44,18 @@ def gh_source_bytes(data):
     metadata = re.search(rb"(?m)^metadata:\n(?: [^\n]*\n)+", header)
     if not closing or not metadata:
         return data
-    tracking = re.compile(rb"(?m)^    (local-path|github-(?:path|pinned|ref|repo|tree-sha)): [^\r\n]+\n")
+    tracking = re.compile(rb"(?m)^    (local-path|github-(?:path|pinned|ref|repo|repo-id|tree-sha)): ([^\r\n]+)\n")
     entries = tracking.findall(metadata[0])
-    keys = set(entries)
+    fields = dict(entries)
     remote = {b"github-path", b"github-ref", b"github-repo", b"github-tree-sha"}
-    if len(entries) != len(keys) or keys not in ({b"local-path"}, remote, remote | {b"github-pinned"}):
+    if len(entries) != len(fields):
         return data
+    if fields.keys() != {b"local-path"}:
+        if fields.keys() - {b"github-pinned", b"github-repo-id"} != remote:
+            return data
+        # Newer gh records the numeric repository ID alongside the source URL.
+        if b"github-repo-id" in fields and not re.fullmatch(rb'"[0-9]+"|[0-9]+', fields[b"github-repo-id"]):
+            return data
     # gh reserializes YAML. The distributed header uses gh's ordering/indentation
     # so removing those entries recovers every original byte, including the body.
     header = header[:metadata.start()] + tracking.sub(b"", metadata[0]) + header[metadata.end():]

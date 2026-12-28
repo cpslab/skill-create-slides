@@ -454,8 +454,8 @@
       "sha256": "eadd87fc44fcdbcf232a8f7f930a77ca28e993968b0c462e9667ae3b51d1b5f3"
     },
     "scripts/check_package.py": {
-      "bytes": 14807,
-      "sha256": "cfc94d75df018ccb1ba3213b10859b1f4f1fa97265cf58a549195472d4107cb8"
+      "bytes": 15105,
+      "sha256": "08293ecdfab918f5930d0cc11675432205b81f7d833cfa565cfa15aa0fa76767"
     },
     "scripts/check_pptx.py": {
       "bytes": 16257,
@@ -546,8 +546,8 @@
       "sha256": "0a3771c49bff0724990dded46ca07126e58a06cf99e30e1870fd943de0b47710"
     },
     "tests/test_package.py": {
-      "bytes": 6946,
-      "sha256": "f348655d03bd0451cf0f7df32468a4d15ce67e6f1a7c947deadde49fd1b0bc16"
+      "bytes": 8120,
+      "sha256": "1a2354e80b6f1a32c881c7019b6a237d6ff1842f0f75d7999f76295cf4945029"
     },
     "tests/test_portable.mjs": {
       "bytes": 17690,

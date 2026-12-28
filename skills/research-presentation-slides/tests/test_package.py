@@ -76,6 +76,26 @@ class PackageTests(unittest.TestCase):
         self.assertTrue({"version_sources", "missing_anchor"}.issubset({x["code"] for x in result["issues"]}))
         self.assertEqual((self.root / "package-manifest.json").read_bytes(), manifest_before)
 
+    def test_gh_repository_id_requires_complete_remote_metadata(self):
+        source = b"---\nname: fictional-test\nmetadata:\n    version: 1.5.0\n---\n# Title\n"
+        remote = (b"    github-path: skills/fictional-test\n"
+                  b"    github-ref: refs/tags/v1.5.0\n"
+                  b"    github-repo: https://github.com/example/skills\n")
+        repo_id = b'    github-repo-id: "12345"\n'
+        tree = b"    github-tree-sha: abc123\n"
+
+        def installed(fields):
+            return source.replace(b"metadata:\n", b"metadata:\n" + fields)
+
+        for pin in (b"", b"    github-pinned: v1.5.0\n"):
+            data = installed(pin + remote + repo_id + tree)
+            self.assertEqual(package_check.gh_source_bytes(data), source)
+            self.assertNotEqual(package_check.gh_source_bytes(data + b"Edited\n"), source)
+        for fields in (repo_id, b"    local-path: fixture\n" + repo_id,
+                       remote + repo_id * 2 + tree, remote + repo_id.replace(b"12345", b"other") + tree):
+            with self.subTest(fields=fields):
+                self.assertEqual(package_check.gh_source_bytes(installed(fields)), installed(fields))
+
     def test_missing_and_escaping_links_are_detected(self):
         (self.root / "references/guide.md").write_text("[missing](absent.md)\n[outside](../../other.md)\n")
         codes = {x["code"] for x in package_check.check(self.root)["issues"]}
